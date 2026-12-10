@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>林政頡 - 海洋藍數位名片</title>
+  <style>
+    /* 1. 整體背景（多層次純粹海洋藍漸層）與置中設定 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+      /* 上方深邃夜海藍到下方清透海洋藍漸層 */
+      background: linear-gradient(155deg, #06182c 0%, #0c3559 48%, #0284c7 85%, #38bdf8 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* 2. 名片本體樣式（現代感、海浪頂部裝飾與深海微陰影） */
+    .card {
+      position: relative;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      width: 100%;
+      max-width: 340px;
+      padding: 46px 30px 36px;
+      border-radius: 26px;
+      /* 深海藍柔和微陰影 */
+      box-shadow: 0 20px 44px rgba(4, 20, 38, 0.32);
+      text-align: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 52px rgba(4, 20, 38, 0.42);
+    }
+
+    /* 卡片頂部純藍色漸層光條 */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      background: linear-gradient(90deg, #0c4a6e, #0284c7, #38bdf8);
+    }
+
+    /* 3. 圓形大頭貼（雙層海浪藍光環外框） */
+    .avatar-wrapper {
+      display: inline-block;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0369a1, #38bdf8);
+      margin-bottom: 18px;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.25);
+    }
+
+    .avatar {
+      display: block;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+    }
+
+    /* 4. 名字與自我介紹 */
+    .name {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0c2d48; /* 深海藍文字 */
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .bio {
+      font-size: 15px;
+      font-weight: 500;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    /* 5. 按鈕區塊與設計 */
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    /* Instagram 主按鈕（深海藍到海浪藍漸層） */
+    .btn-ig {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-ig:hover {
+      background: linear-gradient(135deg, #075985, #0369a1);
+      transform: translateY(-1px);
+    }
+
+    /* Email 次按鈕（清透冰藍色底搭配深海藍字） */
+    .btn-email {
+      background-color: #f0f9ff;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .btn-email:hover {
+      background-color: #e0f2fe;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 名片卡片開始 -->
+  <div class="card">
+    
+    <!-- 圓形大頭貼 -->
+    <div class="avatar-wrapper">
+      <!-- 替換 src 裡的網址就能換成你的大頭貼 -->
+      <img 
+        src="https://i.postimg.cc/gjjvFzH8/S-26484740.jpg" 
+        alt="林政頡的大頭貼" 
+        class="avatar"
+      >
+    </div>
+
+    <!-- 名字 -->
+    <h1 class="name">林政頡</h1>
+
+    <!-- 簡短自我介紹 -->
+    <p class="bio">08</p>
+
+    <!-- 社群與聯絡按鈕 -->
+    <div class="buttons">
+      <!-- 替換 href 裡的網址就能連到你的 IG -->
+      <a href="https://instagram.com" target="_blank" class="btn btn-ig">
+        Instagram
+      </a>
+      <!-- 替換 yourname@example.com 成你的信箱 -->
+      <a href="mailto:yourname@example.com" class="btn btn-email">
+        Email
+      </a>
+    </div>
+
+  </div>
+  <!-- 名片卡片結束 -->
+
+</body>
+</html>
