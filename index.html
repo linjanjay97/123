@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>林政頡 | 網頁程式作品集</title>
+  <style>
+    /* 基礎設定與奶油暖色漸層背景 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      /* 暖奶油白 -> 燕麥奶 -> 溫潤杏仁色漸層 */
+      background: linear-gradient(155deg, #FDFBF7 0%, #F6EFE6 55%, #EADBC8 100%);
+      background-attachment: fixed;
+      color: #4A3F35;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    /* 主容器（溫潤奶霜質感卡片） */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      background: rgba(255, 253, 249, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid #EFE6D8;
+      border-radius: 32px;
+      padding: 45px 35px;
+      box-shadow: 0 20px 45px rgba(139, 115, 85, 0.08);
+      text-align: center;
+    }
+
+    /* 個人資料區塊 */
+    .profile {
+      margin-bottom: 40px;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #FFFDF9;
+      box-shadow: 0 8px 22px rgba(166, 138, 100, 0.18);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 大頭貼滑鼠懸停微旋轉放大 */
+    .avatar:hover {
+      transform: scale(1.08) rotate(5deg);
+    }
+
+    .name {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #4A3F35;
+      margin-top: 16px;
+      letter-spacing: 1.5px;
+    }
+
+    .subtitle {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 16px;
+      background: #F3EAE0;
+      color: #8C6D53;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* 16 個按鈕的響應式網格排列 */
+    .grid-menu {
+      display: grid;
+      /* 電腦版自動排成 4 欄，手機自動變 2 欄 */
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+    }
+
+    /* 按鈕樣式與酷炫 Hover 動畫 */
+    .week-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 16px;
+      background: #FFFDF9;
+      color: #4A3F35;
+      text-decoration: none;
+      border-radius: 20px;
+      border: 1.5px solid #EAE0D2;
+      box-shadow: 0 6px 15px rgba(139, 115, 85, 0.05);
+      overflow: hidden;
+      z-index: 1;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.3s ease,
+                  color 0.3s ease,
+                  border-color 0.3s ease;
+    }
+
+    /* 滑鼠懸停時的焦糖奶茶漸層填滿效果 */
+    .week-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #C69C72 0%, #A97C50 100%);
+      z-index: -1;
+      transform: translateY(102%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 滑鼠懸停時的暖光掃過動畫 */
+    .week-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,253,249,0.4) 100%);
+      transform: skewX(-25deg);
+      transition: left 0.5s ease;
+      z-index: -1;
+    }
+
+    .week-btn:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(169, 124, 80, 0.22);
+      color: #FFFDF9;
+      border-color: transparent;
+    }
+
+    .week-btn:hover::before {
+      transform: translateY(0);
+    }
+
+    .week-btn:hover::after {
+      left: 130%;
+    }
+
+    /* 按鈕內的文字排版 */
+    .week-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #B08968;
+      margin-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .week-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .week-btn:hover .week-tag {
+      color: #FDE8CD; /* 懸停時變成香草奶油白 */
+    }
+
+    /* 手機版微調 */
+    @media (max-width: 520px) {
+      .container {
+        padding: 30px 18px;
+      }
+      .grid-menu {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .week-btn {
+        padding: 16px 10px;
+      }
+      .week-title {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- 中央大頭貼與名字 -->
+    <header class="profile">
+      <!-- 假圖片預設：之後只要把 src 換成你的照片路徑即可 -->
+      <img src="https://i.postimg.cc/gjjvFzH8/S-26484740.jpg" alt="個人大頭貼" class="avatar">
+      <h1 class="name">林政頡</h1>
+      <p class="subtitle">08 · 數位名片</p>
+    </header>
+
+    <!-- 16 個週次作品按鈕 -->
+    <nav class="grid-menu">
+      <!-- Week 1 -->
+      <a href="w1/index.html" class="week-btn">
+        <span class="week-tag">Week 1</span>
+        <span class="week-title">數位名片</span>
+      </a>
+
+      <!-- Week 2 -->
+      <a href="w2/index.html" class="week-btn">
+        <span class="week-tag">Week 2</span>
+        <span class="week-title">?????</span>
+      </a>
+
+      <!-- Week 3 ~ 16 預留區（之後只要改 <span class="week-title"> 裡的文字即可） -->
+      <a href="w3/index.html" class="week-btn">
+        <span class="week-tag">Week 3</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w4/index.html" class="week-btn">
+        <span class="week-tag">Week 4</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w5/index.html" class="week-btn">
+        <span class="week-tag">Week 5</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w6/index.html" class="week-btn">
+        <span class="week-tag">Week 6</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w7/index.html" class="week-btn">
+        <span class="week-tag">Week 7</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w8/index.html" class="week-btn">
+        <span class="week-tag">Week 8</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w9/index.html" class="week-btn">
+        <span class="week-tag">Week 9</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w10/index.html" class="week-btn">
+        <span class="week-tag">Week 10</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w11/index.html" class="week-btn">
+        <span class="week-tag">Week 11</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w12/index.html" class="week-btn">
+        <span class="week-tag">Week 12</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w13/index.html" class="week-btn">
+        <span class="week-tag">Week 13</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w14/index.html" class="week-btn">
+        <span class="week-tag">Week 14</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w15/index.html" class="week-btn">
+        <span class="week-tag">Week 15</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+
+      <a href="w16/index.html" class="week-btn">
+        <span class="week-tag">Week 16</span>
+        <span class="week-title">作品建置中</span>
+      </a>
+    </nav>
+  </main>
+
+</body>
+</html>
